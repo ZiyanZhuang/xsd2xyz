@@ -41,6 +41,29 @@ python -m pip install pyinstaller
 
 No third-party parser is required for conversion. The converter reads XSD XML directly with the Python standard library.
 
+## Referenced Tools and Libraries
+
+This project intentionally keeps the dependency chain small. The current implementation uses or targets the following tools:
+
+- Python standard library:
+  - `xml.etree.ElementTree` for parsing `.xsd` XML
+  - `tkinter` for the GUI
+  - `pathlib`, `argparse`, and `sys` for CLI and file handling
+- PyInstaller:
+  - used to package the CLI and GUI into standalone Windows `.exe` files
+- Windows batch scripts:
+  - used as simple launchers and build helpers
+- Materials Studio:
+  - the source `.xsd` files are expected to come from BIOVIA Materials Studio compatible exports
+- PySCF:
+  - the generated `.xyz` files are designed to be convenient inputs for PySCF workflows
+
+Not used by the converter itself:
+
+- no external chemistry parser is required for conversion
+- no cloud API is required for local conversion
+- no GitHub access is required to run the tool locally
+
 ## Command-Line Usage
 
 Convert all `.xsd` files in the current directory:
